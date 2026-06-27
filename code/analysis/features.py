@@ -18,6 +18,12 @@ def amp_features(csi: np.ndarray) -> np.ndarray:
     and concatenated. For Widar's `[*, 30, 3]` this yields a 180-vector
     (30*3*2). Amplitude-only, no phase — deliberately the DeepFi *baseline*.
 
+    Note:
+        Pools over the packet axis, so it discards all temporal dynamics —
+        appropriate for the static-receiver fingerprint baseline only.
+        Doppler/spectral analysis must operate on the raw `[packets, sub, ant]`
+        series, not this vector.
+
     Args:
         csi: Complex CSI `[packets, subcarriers, antennas]`.
 
