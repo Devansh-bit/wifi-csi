@@ -69,7 +69,7 @@ def load_dir(date_dir: str | Path, rx: str = "r1") -> list[Instance]:
     """
     date_dir = Path(date_dir)
     out: list[Instance] = []
-    for f in sorted(date_dir.glob(f"*/*-{rx}.dat")):
+    for f in sorted(date_dir.rglob(f"*-{rx}.dat")):
         csi = load_dat(f)
         if csi is None:
             continue
