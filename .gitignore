@@ -1,0 +1,11 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.python-version
+
+code/widar/data/
+*.dat
+
+.DS_Store
+.ipynb_checkpoints/
